@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Communication – Handouts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+  :root {
+    --navy: #12355B; --navy-2: #1C4A78; --light: #F6F4EE; --paper: #FFFDF8;
+    --ink: #14213D; --soft: #4A5568; --accent: #F2B134; --accent-ink: #9A5B00; --line: #E3DED2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--light); color: var(--ink); font-family: 'Nunito Sans', Arial, sans-serif; font-size: 18px; line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; color: var(--navy); line-height: 1.2; }
+  header.top { background: var(--navy); color: var(--light); padding: 40px 20px 32px; }
+  header.top .wrap { max-width: 860px; margin: 0 auto; }
+  header.top h1 { color: var(--light); margin: 0 0 8px; font-size: 2.2rem; }
+  header.top p { margin: 0; color: #C9D6E3; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+  nav .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 10px 20px; }
+  nav a { color: var(--navy); font-weight: 700; text-decoration: none; font-size: 0.95rem; padding: 4px 0; border-bottom: 3px solid transparent; }
+  nav a:hover, nav a:focus { border-bottom-color: var(--accent); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; }
+  .student { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 8px 0 24px; }
+  .student label { font-weight: 700; }
+  .student input { flex: 1; min-width: 200px; }
+  section.handout { background: var(--paper); border-radius: 16px; border-top: 8px solid var(--accent); padding: 28px 32px 32px; margin: 32px 0; box-shadow: 0 1px 3px rgba(20,33,61,.08); scroll-margin-top: 60px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .1em; font-weight: 700; font-size: .8rem; color: var(--accent-ink); margin: 0 0 4px; }
+  section.handout > h2 { margin: 0 0 16px; font-size: 1.8rem; }
+  h3 { font-size: 1.25rem; margin: 28px 0 8px; }
+  .stage { border-left: 5px solid var(--accent); padding: 4px 0 4px 18px; margin: 18px 0; }
+  .stage h3 { margin: 0 0 6px; }
+  .stage ul { margin: 0; padding-left: 22px; }
+  .scenario { background: var(--light); border-radius: 12px; padding: 16px 20px; margin: 14px 0; }
+  .scenario h3 { margin: 0 0 6px; }
+  .scenario p { margin: 0; }
+  .memo { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px 28px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.02rem; }
+  .memo .head { display: grid; grid-template-columns: 90px 1fr; gap: 2px 8px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 16px; }
+  .memo .head b { font-family: 'Nunito Sans', Arial, sans-serif; }
+  .memo p { margin: 0 0 12px; }
+  ol.qs, ol.ex { padding-left: 26px; }
+  ol.qs > li, ol.ex > li { margin: 0 0 18px; }
+  textarea, input[type=text] { font: inherit; font-size: 1rem; color: var(--ink); width: 100%; border: 1.5px solid #CFC8B8; border-radius: 8px; padding: 8px 10px; background: #fff; }
+  textarea { min-height: 80px; resize: vertical; margin-top: 6px; display: block; }
+  textarea:focus, input:focus { outline: 3px solid rgba(242,177,52,.5); border-color: var(--accent-ink); }
+  input.blank { display: inline-block; width: 13em; padding: 2px 8px; margin: 0 2px; }
+  input.blank.sm { width: 9em; }
+  .vocab { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; padding: 0; list-style: none; }
+  .vocab li { background: var(--navy); color: var(--light); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: .95rem; }
+  .note { background: #FFF6E0; border-left: 5px solid var(--accent); padding: 12px 16px; border-radius: 6px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
+  button { font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; border-radius: 999px; padding: 10px 20px; border: 2px solid var(--navy); background: var(--navy); color: var(--light); }
+  button.ghost { background: transparent; color: var(--navy); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .status { font-size: .9rem; color: var(--soft); }
+  .prompt-label { font-weight: 700; }
+  footer { text-align: center; color: var(--soft); font-size: .85rem; padding: 0 20px 40px; }
+  @media (max-width: 600px) {
+    section.handout { padding: 22px 18px; }
+    input.blank, input.blank.sm { width: 100%; margin: 4px 0; }
+  }
+  @media print {
+    nav, .actions, .student button { display: none; }
+    body { background: #fff; }
+    section.handout { box-shadow: none; break-inside: auto; page-break-before: always; border: 1px solid #ccc; }
+    section.handout:first-of-type { page-break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Workplace Communication</h1>
+    <p>Class handouts · Work through them in order</p>
+  </div>
+</header>
+
+<nav aria-label="Handouts">
+  <div class="wrap">
+    <a href="#five-stages">1. Five Stages</a>
+    <a href="#role-play">2. Role-Play Scenarios</a>
+    <a href="#memo">3. Memo Reading</a>
+    <a href="#grammar">4. Grammar Assignment</a>
+  </div>
+</nav>
+
+<main>
+
+  <div class="student">
+    <label for="student-name">Your name:</label>
+    <input type="text" id="student-name" data-save="student-name" autocomplete="name">
+  </div>
+
+  <!-- ============ 1. FIVE STAGES ============ -->
+  <section class="handout" id="five-stages">
+    <p class="eyebrow">Handout 1</p>
+    <h2>The Five Stages of Conversations</h2>
+
+    <div class="stage">
+      <h3>1. Initiation</h3>
+      <ul>
+        <li>Start with non-verbal signals: approach, eye contact, smile.</li>
+        <li>Use small talk to “break the ice” and set the tone.</li>
+        <li>Who initiates can be influenced by status, culture, or hierarchy.</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h3>2. Preview (Feedforward)</h3>
+      <ul>
+        <li>Summarize the main topic in a few words.</li>
+        <li>Provides clarity and reduces uncertainty.</li>
+        <li>Direct or indirect approach to set the conversation’s path.</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h3>3. Business</h3>
+      <ul>
+        <li>Reinforce the goal of the conversation.</li>
+        <li>Address specific points or issues.</li>
+        <li>Relationship dynamics within the content discussion.</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h3>4. Feedback</h3>
+      <ul>
+        <li>Clarify, restate, or discuss points for mutual understanding.</li>
+        <li>Can involve repetitive cycles, especially across cultures.</li>
+        <li>Ensures accurate information exchange.</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h3>5. Closing</h3>
+      <ul>
+        <li>Mirrors initiation; verbal/non-verbal signals.</li>
+        <li>Introduce new information cautiously.</li>
+        <li>Set expectations for the conversation’s end.</li>
+        <li>Indicate future communication, if necessary.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2. ROLE PLAY ============ -->
+  <section class="handout" id="role-play">
+    <p class="eyebrow">Handout 2</p>
+    <h2>Role-Play Scenarios</h2>
+    <p class="note">In your breakout room, plan a conversation for your group’s scenario that includes all five stages. You have 20 minutes to plan and 2 minutes to present.</p>
+
+    <div class="scenario">
+      <h3>Group 1: Job Interview</h3>
+      <p>Alex is being interviewed by Jamie for a marketing position at a tech company. Jamie asks about Alex’s previous experience and how he dealt with a challenging project.</p>
+    </div>
+
+    <div class="scenario">
+      <h3>Group 3: Parent-Teacher Conference</h3>
+      <p>Mrs. Robinson meets with Layla’s parents to discuss her performance in school, her strengths, and areas for improvement.</p>
+    </div>
+
+    <div class="scenario">
+      <h3>Group 5: Roommate Agreement</h3>
+      <p>Nina and Rahul have just moved into a shared apartment. They sit down to discuss chores, rent payment, and house rules to avoid future misunderstandings.</p>
+    </div>
+
+    <div class="scenario">
+      <h3>Group 6: Business Negotiation</h3>
+      <p>Representatives from Company A and Company B meet to discuss a potential partnership. They negotiate terms, deliverables, and timelines.</p>
+    </div>
+
+    <h3>Planning notes</h3>
+    <label class="prompt-label" for="rp-group">Our group / scenario:</label>
+    <input type="text" id="rp-group" data-save="rp-group">
+    <ol class="qs">
+      <li><span class="prompt-label">Initiation</span><textarea data-save="rp-1" data-q="Initiation"></textarea></li>
+      <li><span class="prompt-label">Preview</span><textarea data-save="rp-2" data-q="Preview"></textarea></li>
+      <li><span class="prompt-label">Business</span><textarea data-save="rp-3" data-q="Business"></textarea></li>
+      <li><span class="prompt-label">Feedback</span><textarea data-save="rp-4" data-q="Feedback"></textarea></li>
+      <li><span class="prompt-label">Closing</span><textarea data-save="rp-5" data-q="Closing"></textarea></li>
+    </ol>
+    <div class="actions">
+      <button type="button" data-copy="role-play">Copy my notes</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- ============ 3. MEMO ============ -->
+  <section class="handout" id="memo">
+    <p class="eyebrow">Handout 3</p>
+    <h2>Memo: Reading Comprehension</h2>
+
+    <div class="memo">
+      <div class="head">
+        <b>To:</b><span>All Department Heads</span>
+        <b>From:</b><span>Alex Monroe, CEO of FutureTech Innovations</span>
+        <b>Date:</b><span>August 20, 2023</span>
+        <b>Subject:</b><span>Transition to Remote Work for Q4</span>
+      </div>
+      <p>Dear Team,</p>
+      <p>I hope this memo finds you well. In light of recent surveys and the successful remote work trial conducted in July, FutureTech Innovations has decided to adopt a full remote work model for all departments during the fourth quarter (Q4) of 2023. This change will commence on October 1st.</p>
+      <p>The primary reasons for this decision include:</p>
+      <ul>
+        <li>Improved employee satisfaction and well-being.</li>
+        <li>Reduced operational costs associated with maintaining our physical offices.</li>
+        <li>Enhanced productivity metrics during the trial period.</li>
+      </ul>
+      <p>All department heads are required to:</p>
+      <ul>
+        <li>Ensure their teams have the necessary equipment and tools to work remotely.</li>
+        <li>Schedule regular check-ins and updates to monitor work progress and address any concerns.</li>
+        <li>Organize at least one team-building virtual event per month to maintain team cohesion.</li>
+      </ul>
+      <p>We understand this is a significant shift, and the HR department will provide training sessions for managing remote teams effectively. Please coordinate with them to schedule these sessions for your teams.</p>
+      <p>The company will re-evaluate this decision at the end of Q4 based on the results and feedback. Your input during this period will be invaluable.</p>
+      <p>Thank you for your understanding and cooperation.</p>
+      <p>Best regards,<br>Alex Monroe<br>CEO, FutureTech Innovations</p>
+    </div>
+
+    <h3>Reading Comprehension Questions</h3>
+    <ol class="qs">
+      <li>Who is the sender of the memo, and who are the recipients?<textarea data-save="memo-1" data-q="Who is the sender of the memo, and who are the recipients?"></textarea></li>
+      <li>When will the transition to full remote work begin?<textarea data-save="memo-2" data-q="When will the transition to full remote work begin?"></textarea></li>
+      <li>List three reasons given for the decision to work remotely in Q4.<textarea data-save="memo-3" data-q="List three reasons given for the decision to work remotely in Q4."></textarea></li>
+      <li>What are the responsibilities of the department heads during this transition?<textarea data-save="memo-4" data-q="What are the responsibilities of the department heads during this transition?"></textarea></li>
+      <li>How will the company determine if the remote work model will continue after Q4?<textarea data-save="memo-5" data-q="How will the company determine if the remote work model will continue after Q4?"></textarea></li>
+    </ol>
+    <div class="actions">
+      <button type="button" data-copy="memo">Copy my answers</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- ============ 4. GRAMMAR ============ -->
+  <section class="handout" id="grammar">
+    <p class="eyebrow">Handout 4</p>
+    <h2>Grammar Assignment: Business Communication</h2>
+    <p>For each exercise below, use the appropriate form of the verb in parentheses. Pay careful attention to whether you should use the <b>Past Simple, Present Perfect, Past Perfect, Going to,</b> or <b>Future Simple</b>.</p>
+
+    <h3>Exercise 1: Fill in the Blanks</h3>
+    <ol class="ex" data-ex="Exercise 1">
+      <li>By the time the CEO arrived, the team <input class="blank" type="text" data-save="g1-1" aria-label="Exercise 1, sentence 1"> (finish) the presentation.</li>
+      <li>We <input class="blank" type="text" data-save="g1-2" aria-label="Exercise 1, sentence 2"> (hold) a team meeting next Monday to discuss the quarterly results.</li>
+      <li>I <input class="blank" type="text" data-save="g1-3" aria-label="Exercise 1, sentence 3"> (send) the email to our clients last night.</li>
+      <li>She <input class="blank" type="text" data-save="g1-4" aria-label="Exercise 1, sentence 4"> (not/reply) to my messages yet.</li>
+      <li>They <input class="blank" type="text" data-save="g1-5" aria-label="Exercise 1, sentence 5"> (close) the deal by the end of the month.</li>
+      <li>The finance department <input class="blank" type="text" data-save="g1-6" aria-label="Exercise 1, sentence 6"> (already/prepare) the annual report.</li>
+      <li>Next year, our company <input class="blank" type="text" data-save="g1-7" aria-label="Exercise 1, sentence 7"> (expand) into the Asian market.</li>
+      <li>Before she took the management role, she <input class="blank" type="text" data-save="g1-8" aria-label="Exercise 1, sentence 8"> (work) in sales for five years.</li>
+      <li>The marketing team <input class="blank" type="text" data-save="g1-9" aria-label="Exercise 1, sentence 9"> (organize) an event for our top clients tomorrow.</li>
+      <li>I think our competitor <input class="blank" type="text" data-save="g1-10" aria-label="Exercise 1, sentence 10"> (launch) their new product before we do.</li>
+    </ol>
+
+    <h3>Exercise 2: Complete the Sentences</h3>
+    <p>Use the business vocabulary words in the box to complete the sentences. Then use the correct form of the verb in parentheses.</p>
+    <ul class="vocab" aria-label="Vocabulary">
+      <li>negotiation</li><li>feedback</li><li>stakeholders</li><li>agenda</li><li>webinar</li>
+    </ul>
+    <ol class="ex" data-ex="Exercise 2">
+      <li>By the time the <input class="blank sm" type="text" data-save="g2-1a" aria-label="Exercise 2, sentence 1, blank 1"> started, the secretary <input class="blank" type="text" data-save="g2-1b" aria-label="Exercise 2, sentence 1, blank 2"> (distribute) the <input class="blank sm" type="text" data-save="g2-1c" aria-label="Exercise 2, sentence 1, blank 3"> to all attendees.</li>
+      <li>We <input class="blank" type="text" data-save="g2-2a" aria-label="Exercise 2, sentence 2, blank 1"> (host) a <input class="blank sm" type="text" data-save="g2-2b" aria-label="Exercise 2, sentence 2, blank 2"> next week to introduce our new software.</li>
+      <li>The sales team <input class="blank" type="text" data-save="g2-3a" aria-label="Exercise 2, sentence 3, blank 1"> (enter) into a <input class="blank sm" type="text" data-save="g2-3b" aria-label="Exercise 2, sentence 3, blank 2"> with our suppliers yesterday.</li>
+      <li>I believe the company <input class="blank" type="text" data-save="g2-4a" aria-label="Exercise 2, sentence 4, blank 1"> (receive) positive <input class="blank sm" type="text" data-save="g2-4b" aria-label="Exercise 2, sentence 4, blank 2"> for their new policy.</li>
+      <li>It’s essential that we keep our <input class="blank sm" type="text" data-save="g2-5a" aria-label="Exercise 2, sentence 5, blank 1"> informed. We <input class="blank" type="text" data-save="g2-5b" aria-label="Exercise 2, sentence 5, blank 2"> (have) a discussion with them next Tuesday.</li>
+    </ol>
+
+    <h3>Exercise 3: Sentence Transformation</h3>
+    <p>Rewrite the sentences using a different tense/modal without changing the meaning.</p>
+    <ol class="ex" data-ex="Exercise 3">
+      <li>They organized a conference last year.<br>→ <input type="text" data-save="g3-1" aria-label="Exercise 3, sentence 1"></li>
+      <li>I will discuss the partnership details with him tomorrow.<br>→ <input type="text" data-save="g3-2" aria-label="Exercise 3, sentence 2"></li>
+      <li>She signed the contract before she left the office.<br>→ <input type="text" data-save="g3-3" aria-label="Exercise 3, sentence 3"></li>
+      <li>We are going to finalize the project by next week.<br>→ <input type="text" data-save="g3-4" aria-label="Exercise 3, sentence 4"></li>
+      <li>I think the company will release their financial statement soon.<br>→ <input type="text" data-save="g3-5" aria-label="Exercise 3, sentence 5"></li>
+    </ol>
+
+    <h3>Exercise 4: Open-ended Responses</h3>
+    <p>Use the given prompts to create sentences using the specified tense/modal.</p>
+    <ol class="ex" data-ex="Exercise 4">
+      <li><span class="prompt-label">Past Simple</span><input type="text" data-save="g4-1" aria-label="Exercise 4, Past Simple"></li>
+      <li><span class="prompt-label">Present Perfect</span><input type="text" data-save="g4-2" aria-label="Exercise 4, Present Perfect"></li>
+      <li><span class="prompt-label">Past Perfect</span><input type="text" data-save="g4-3" aria-label="Exercise 4, Past Perfect"></li>
+      <li><span class="prompt-label">Going to</span><input type="text" data-save="g4-4" aria-label="Exercise 4, Going to"></li>
+      <li><span class="prompt-label">Will</span><input type="text" data-save="g4-5" aria-label="Exercise 4, Will"></li>
+    </ol>
+
+    <p class="note">After completing the assignment, compare your answers with a peer and reflect on areas where you feel most confident and areas where you might need further practice.</p>
+
+    <div class="actions">
+      <button type="button" data-copy="grammar">Copy my answers</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div class="actions" style="justify-content:center">
+    <button type="button" class="ghost" id="print-btn">Print / Save as PDF</button>
+    <button type="button" class="ghost" id="clear-btn">Clear all my answers</button>
+  </div>
+
+</main>
+
+<footer>Your answers are saved in this browser only. Use “Copy my answers” to submit them.</footer>
+
+<script>
+(function () {
+  var KEY = 'workplace-comm-handouts-v1';
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { data = {}; }
+
+  var fields = document.querySelectorAll('[data-save]');
+  fields.forEach(function (el) {
+    var k = el.getAttribute('data-save');
+    if (data[k]) el.value = data[k];
+    el.addEventListener('input', function () {
+      data[k] = el.value;
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    });
+  });
+
+  function sentenceText(li) {
+    // Rebuild a sentence with the student's answers in [brackets].
+    var out = '';
+    li.childNodes.forEach(function (n) {
+      if (n.nodeType === 3) out += n.textContent;
+      else if (n.tagName === 'INPUT') out += '[' + (n.value.trim() || '____') + ']';
+      else if (n.tagName === 'BR') out += ' ';
+      else if (n.tagName !== 'TEXTAREA') out += n.textContent + ' ';
+    });
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
+  function collect(id) {
+    var sec = document.getElementById(id);
+    var name = document.getElementById('student-name').value.trim() || '[name]';
+    var title = sec.querySelector('h2').textContent;
+    var lines = [title, 'Name: ' + name, ''];
+    if (id === 'role-play') {
+      lines.push('Group / scenario: ' + (document.getElementById('rp-group').value.trim() || '____'));
+    }
+    sec.querySelectorAll('ol.qs, ol.ex').forEach(function (ol) {
+      var ex = ol.getAttribute('data-ex');
+      if (ex) lines.push('', ex);
+      ol.querySelectorAll(':scope > li').forEach(function (li, i) {
+        var ta = li.querySelector('textarea');
+        if (ta) {
+          lines.push((i + 1) + '. ' + ta.getAttribute('data-q'));
+          lines.push('   ' + (ta.value.trim() || '____'));
+        } else {
+          lines.push((i + 1) + '. ' + sentenceText(li));
+        }
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function copyText(text, status) {
+    function done(msg) { status.textContent = msg; setTimeout(function () { status.textContent = ''; }, 4000); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done('Copied! Paste it into the chat or your assignment.'); },
+        function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+      done(ok ? 'Copied! Paste it into the chat or your assignment.' : 'Could not copy automatically. Please select and copy your answers.');
+    }
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(collect(btn.getAttribute('data-copy')), btn.parentNode.querySelector('.status'));
+    });
+  });
+
+  document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+  var clearBtn = document.getElementById('clear-btn'), armed = false;
+  clearBtn.addEventListener('click', function () {
+    if (!armed) {
+      armed = true; clearBtn.textContent = 'Click again to clear everything';
+      setTimeout(function () { armed = false; clearBtn.textContent = 'Clear all my answers'; }, 4000);
+      return;
+    }
+    armed = false; clearBtn.textContent = 'Clear all my answers';
+    fields.forEach(function (el) { el.value = ''; });
+    data = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
